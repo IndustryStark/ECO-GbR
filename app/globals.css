@@ -1,0 +1,602 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   ECO GbR — Design tokens
+   Aesthetic: "cold-store industrial glass". A warehouse at 6am — deep navy
+   structure, crisp white light, red as the single safety/brand signal.
+   ========================================================================== */
+
+@theme {
+  /* --- Raw palette ------------------------------------------------------ */
+  --color-white: #ffffff;
+  --color-paper: #f6f8fc;
+  --color-paper-2: #edf1f8;
+
+  --color-navy-900: #0a1633;
+  --color-navy-800: #101f42;
+  --color-navy-700: #172c57;
+  --color-navy-600: #22407a;
+  --color-navy-500: #2f5aa8;
+  --color-navy-muted: #4a5b80;
+  --color-navy-300: #8fa8d4;
+  --color-navy-200: #b9c9e6;
+  --color-navy-100: #d6e0f2;
+  --color-navy-50: #eef3fb;
+
+  /*
+   * Red is the company's own colour, sampled from the logo artwork: #F53638.
+   *
+   * That exact red is used ONLY by the logo. It reaches just 3.84:1 on white,
+   * so it cannot carry text or sit behind white button labels — WCAG exempts
+   * logotypes, not UI. The UI reds below are the same hue, deepened just
+   * enough to clear AA, so the site still reads as "ECO red".
+   */
+  --color-logo-red: #f53638; /* exact brand red — logo only, never text */
+
+  --color-red-600: #d42630; /* UI red on light — 5.10:1 both directions */
+  --color-red-500: #c0212a; /* hover on light */
+  --color-red-400: #ff5057; /* UI red on ink/dark — 5.56:1 on navy-900 */
+  --color-red-300: #ff8a90;
+  --color-red-50: #fff1f2;
+
+  /* --- Type ------------------------------------------------------------- */
+  --font-display: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui,
+    sans-serif;
+  --font-sans: var(--font-schibsted), 'Schibsted Grotesk', ui-sans-serif,
+    system-ui, sans-serif;
+
+  --text-2xs: clamp(0.6875rem, 0.67rem + 0.08vw, 0.75rem);
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-md: clamp(1.125rem, 1.06rem + 0.32vw, 1.25rem);
+  --text-lg: clamp(1.375rem, 1.24rem + 0.66vw, 1.75rem);
+  --text-xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
+  --text-2xl: clamp(2.25rem, 1.8rem + 2.25vw, 3.75rem);
+  --text-3xl: clamp(2.75rem, 1.9rem + 4.25vw, 5.25rem);
+  --text-display: clamp(3.25rem, 1.9rem + 6.6vw, 7.5rem);
+
+  /* --- Radii ------------------------------------------------------------ */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 34px;
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ==========================================================================
+   Semantic layer — dark mode is a token swap, not a rewrite.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --surface: var(--color-paper);
+  --surface-raised: var(--color-white);
+  --surface-sunken: var(--color-paper-2);
+  --surface-ink: var(--color-navy-900);
+
+  --text-strong: var(--color-navy-900);
+  --text-body: var(--color-navy-800);
+  --text-muted: var(--color-navy-muted);
+  --text-faint: #5a6885;
+  --text-on-ink: #eaf0fb;
+  --text-on-ink-muted: #9db0d6;
+
+  /* The true brand red. Logo only — see the palette note above. */
+  --logo-red: var(--color-logo-red);
+
+  /* `--brand` tints text and icons on the current surface. */
+  --brand: var(--color-red-600);
+  --brand-hover: var(--color-red-500);
+  --brand-on-ink: var(--color-red-400);
+
+  /*
+   * `--brand-solid` is the FILLED variant — anything that puts white text on
+   * a red background. It exists because the bright red that `--brand` becomes
+   * in dark mode (#FF3B5C) only reaches 3.48:1 against white, so a single
+   * token cannot serve both "red text" and "red button".
+   */
+  --brand-solid: var(--color-red-600);
+  --brand-solid-hover: var(--color-red-500);
+
+  --hairline: rgba(10, 22, 51, 0.1);
+  --hairline-strong: rgba(10, 22, 51, 0.18);
+  --hairline-ink: rgba(255, 255, 255, 0.14);
+
+  /* Glass — light surface */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-solid: #fbfcfe;
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-ring: rgba(10, 22, 51, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 1px 2px rgba(10, 22, 51, 0.04),
+    0 12px 32px -12px rgba(10, 22, 51, 0.14);
+
+  /* Glass — ink surface */
+  --glass-ink-bg: rgba(23, 44, 87, 0.42);
+  --glass-ink-bg-solid: #14264f;
+  --glass-ink-border: rgba(255, 255, 255, 0.13);
+  --glass-ink-highlight: rgba(255, 255, 255, 0.16);
+  --glass-ink-shadow: 0 1px 2px rgba(0, 0, 0, 0.2),
+    0 20px 48px -20px rgba(0, 0, 0, 0.55);
+
+  --blur-glass: 16px;
+  --blur-glass-lg: 26px;
+
+  --aurora-red: rgba(245, 54, 56, 0.13);
+  --aurora-navy: rgba(47, 90, 168, 0.14);
+  --grid-line: rgba(10, 22, 51, 0.045);
+
+  /* The "warehouse skylight" wash at the top of each light section. */
+  --top-light: rgba(255, 255, 255, 0.9);
+  --top-light-ink: rgba(255, 255, 255, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --surface: #060d20;
+    --surface-raised: #0d1a38;
+    --surface-sunken: #04091a;
+    --surface-ink: #060d20;
+
+    --text-strong: #f2f6ff;
+    --text-body: #e2e9f8;
+    --text-muted: #9db0d6;
+    --text-faint: #7c8db4;
+    --text-on-ink: #eaf0fb;
+    --text-on-ink-muted: #9db0d6;
+
+    --brand: var(--color-red-400);
+    --brand-hover: #ff6f78;
+    --brand-on-ink: var(--color-red-400);
+
+    /* Darker than --brand so white button text still clears AA (5.10:1). */
+    --brand-solid: #d42630;
+    --brand-solid-hover: #e02c36;
+
+    --hairline: rgba(255, 255, 255, 0.11);
+    --hairline-strong: rgba(255, 255, 255, 0.2);
+
+    --glass-bg: rgba(23, 44, 87, 0.4);
+    --glass-bg-solid: #12213f;
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-ring: rgba(255, 255, 255, 0.06);
+    --glass-highlight: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+      0 18px 44px -18px rgba(0, 0, 0, 0.6);
+
+    --aurora-red: rgba(255, 80, 87, 0.14);
+    --aurora-navy: rgba(47, 90, 168, 0.2);
+    --grid-line: rgba(255, 255, 255, 0.04);
+
+    /*
+     * A 90% white skylight is right on paper and catastrophic on a dark page —
+     * it rendered as a bright band slicing across every section boundary.
+     */
+    --top-light: rgba(255, 255, 255, 0.05);
+    --top-light-ink: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* ==========================================================================
+   Base
+
+   These MUST live in @layer base. Unlayered CSS outranks every Tailwind
+   layer, so an unlayered `h1 { color: ... }` silently beats `text-white`
+   on the element — which is exactly the bug this caused the first time.
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: var(--hairline);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.62;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--text-strong);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--brand-solid);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+/* Keep the smooth-scroll promise honest for people who opt out. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Glass system
+   Every glass surface is the same four layers:
+   hairline border → inset top highlight → ambient shadow → noise overlay.
+   ========================================================================== */
+
+@utility glass {
+  position: relative;
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 0 0 1px var(--glass-ring),
+    var(--glass-shadow);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.6);
+}
+
+@utility glass-ink {
+  position: relative;
+  background-color: var(--glass-ink-bg);
+  border: 1px solid var(--glass-ink-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-ink-highlight),
+    var(--glass-ink-shadow);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+  color: var(--text-on-ink);
+}
+
+/* Browsers without backdrop-filter get an opaque panel, not a washed-out one. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: var(--glass-bg-solid);
+  }
+  .glass-ink {
+    background-color: var(--glass-ink-bg-solid);
+  }
+}
+
+/* Respect the OS-level "reduce transparency" setting — glass becomes solid. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--glass-bg-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .glass-ink {
+    background-color: var(--glass-ink-bg-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Fine grain on top of glass, to kill gradient banding. */
+@utility grain {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.28;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+}
+
+/* ==========================================================================
+   Signature motifs
+   ========================================================================== */
+
+/* Crate-label type: the recurring small-caps freight label. */
+@utility label-crate {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The 12° red hairline that recurs across the whole site. */
+@utility rule-diagonal {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -0.9em;
+    width: 3.25rem;
+    height: 2px;
+    background: var(--brand);
+    transform: rotate(-12deg);
+    transform-origin: left center;
+    border-radius: 2px;
+  }
+}
+
+/* Blueprint grid — the engineering underlay behind glass panels. */
+@utility grid-field {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Motion — reveal on scroll
+   ========================================================================== */
+
+@keyframes eco-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes eco-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.08);
+  }
+}
+
+@keyframes eco-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/*
+ * Reveal-on-scroll, gated behind `data-js`.
+ *
+ * The hidden state is applied ONLY once the inline bootstrap script in the
+ * layout has run. Without that gate, `[data-reveal] { opacity: 0 }` ships in
+ * the static HTML and any failure to reveal — JS blocked, script error, an
+ * IntersectionObserver that never fires because the page was jumped rather
+ * than scrolled — leaves whole sections permanently blank. Default-visible,
+ * enhanced-to-hidden is the safe direction.
+ */
+/*
+ * The delivery-map rings draw themselves once when the section scrolls in.
+ * Gated exactly like the reveals: only with JS armed, only when the section
+ * has actually revealed, and only for people who have not asked for reduced
+ * motion. In every other state the rings are simply visible.
+ */
+@keyframes eco-ring {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-js='1'] [data-revealed='true'] .region-ring {
+    animation: eco-ring 1.6s var(--ease-out-expo) both;
+    animation-delay: var(--ring-delay, 0ms);
+  }
+}
+
+[data-reveal] {
+  opacity: 1;
+}
+
+:root[data-js='1'] [data-reveal] {
+  opacity: 0;
+}
+
+:root[data-js='1'] [data-reveal][data-revealed='true'] {
+  animation: eco-rise 0.85s var(--ease-out-expo) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-js='1'] [data-reveal] {
+    opacity: 1;
+  }
+  :root[data-js='1'] [data-reveal][data-revealed='true'] {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Motion — the hero's three-beat entrance
+   ==========================================================================
+   Beat 1: the product groups. Beat 2: the headline. Beat 3: the rail.
+   Showing the goods before the copy is the whole point — a caterer should see
+   what ECO sells before reading a claim about it.
+
+   Gated behind `data-js` for the same reason as the scroll reveals: the h1 and
+   every tile are in the server-rendered HTML, and only a browser that has run
+   the bootstrap script is allowed to hide them. If JavaScript never arrives,
+   the hero renders complete and nothing is lost.
+*/
+
+@keyframes eco-hero-tile {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes eco-hero-rail {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-js='1'] [data-hero-stage] [data-hero] {
+  opacity: 0;
+}
+
+:root[data-js='1'] [data-hero-stage] [data-hero='tile'] {
+  animation: eco-hero-tile 0.7s var(--ease-out-expo) both;
+  animation-delay: var(--tile-delay, 0ms);
+}
+
+:root[data-js='1']
+  :is([data-hero-stage='2'], [data-hero-stage='3'])
+  [data-hero='text'] {
+  animation: eco-rise 0.8s var(--ease-out-expo) both;
+}
+
+:root[data-js='1'] [data-hero-stage='3'] [data-hero='rail'] {
+  animation: eco-hero-rail 0.9s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-js='1'] [data-hero-stage] [data-hero] {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/*
+ * The rail: one continuous drift rather than a stepped carousel.
+ *
+ * `eco-marquee` translates the track by exactly -50%, and the track holds the
+ * cards twice, so the second pass is already in place when the first ends and
+ * the loop has no seam. This only lines up because the cards carry their own
+ * `margin-right` — with `gap` on the track the seam would be half a gap short
+ * and the loop would visibly hitch once a minute.
+ */
+.hero-rail {
+  overflow: hidden;
+  padding-inline: max(1.25rem, calc((100vw - 84rem) / 2));
+  /* Fades the ends so cards enter and leave rather than being cut off. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4rem,
+    #000 calc(100% - 4rem),
+    transparent
+  );
+}
+
+.hero-rail-track {
+  display: flex;
+  width: max-content;
+  animation: eco-marquee var(--rail-duration, 90s) linear infinite;
+}
+
+.hero-rail[data-running='false'] .hero-rail-track {
+  animation-play-state: paused;
+}
+
+/*
+ * Nobody who asked for reduced motion should get a moving rail, so it becomes
+ * an ordinary scroller and the duplicate pass is dropped — it exists only to
+ * feed the animation.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-rail {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hero-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-rail-track {
+    animation: none;
+  }
+
+  .hero-rail-track > [aria-hidden='true'] {
+    display: none;
+  }
+}
+
+.hero-rail-button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  color: var(--text-on-ink);
+  border: 1px solid var(--hairline-ink);
+  background: rgb(255 255 255 / 0.05);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.hero-rail-button:hover {
+  color: #fff;
+  border-color: color-mix(in oklab, var(--brand-on-ink) 55%, transparent);
+  background: rgb(255 255 255 / 0.1);
+}
+
+.hero-rail-button:focus-visible {
+  outline: 2px solid var(--brand-on-ink);
+  outline-offset: 2px;
+}
